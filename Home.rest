@@ -1,0 +1,49 @@
+
+================  ============================================================
+List Type         Examples (syntax in the `text source <cheatsheet.rst>`_)
+================  ============================================================
+Bullet list       * items begin with "-", "+", or "*"
+                  * second item  starts js
+                    and here
+Enumerated list   .. code-block:: json
+
+                      {
+                        "date": "0000-10-07",
+                        "name": "Harvest, killing crop 50pct standing stubble",
+                        "type": "op-harvest",
+                        "op_id": 22822,
+                        "crop_name": "Corn",
+                        "crop_id": 763
+                      }
+
+Definition list   Term is flush-left : optional classifier
+                      Definition is indented, no blank line between
+Field list        :field name: field body
+Option list       -o  at least 2 spaces between option & description
+================  ============================================================
+
+
+.. code-block:: json
+
+   {
+     "date": "0000-10-07",
+     "name": "Harvest, killing crop 50pct standing stubble",
+     "type": "op-harvest",
+     "op_id": 22822,
+     "crop_name": "Corn",
+     "crop_id": 763
+   }
+
+
+
+
+
+
+| Event Type Name | `op-harvest` |
+| :---- | :---- |
+| Description | Describes a harvesting operation. The CR\_LMOD operation record might lead to the generate of a subsequent kill operation   |
+| Add. Fields |  |
+| `crop_id` | The crop to harvest (CR\_LMOD id), (required) |
+| \- `crop_name` | The crop name. (optional) |
+| Example | ```{   "date": "0000-10-07",    "name": "Harvest, killing crop 50pct standing stubble",    "type": "op-harvest",    "op_id": 22822,    “crop_name”: “Corn”,    "crop_id": 763 }``` |
+| Notes | The service will error out if the provided date values are not in range, are invalid, or specify an invalid period. |
