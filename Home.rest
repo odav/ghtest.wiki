@@ -1,11 +1,14 @@
 
 ================  ============================================================
-List Type         Examples (syntax in the `text source <cheatsheet.rst>`_)
+  ``op-plant``
 ================  ============================================================
-Bullet list       * items begin with "-", "+", or "*"
-                  * second item  starts js
-                    and here
-Enumerated list   .. code-block:: json
+Description:       Describes a planting operation.
+                  
+Add. Fields:
+  ``crop_id``     The crop to plant (CR_LMOD id), (required)
+  ``crop_name``   The crop name, (optional)
+  ``irr``         Indicator if the crop gets irrigated, must be  ``true`` or ``false``, (optional, defaults to ``false`` if missing). It will draw from the annual available water for irrigation as specified in ``op-irrigation-allocation`` operation. If present, the model will start irrigating at planting date and will stop irrigating 14 days before harvest. It will use ‘sprinkler\_med’ irrigation with 1.5 inches applied at each irrigation. The total annual irrigation amount will be capped by the value in ``op-irrigation-allocation``.
+Example:          .. code-block:: json
 
                       {
                         "date": "0000-10-07",
@@ -16,8 +19,9 @@ Enumerated list   .. code-block:: json
                         "crop_id": 763
                       }
 
-Definition list   Term is flush-left : optional classifier
-                      Definition is indented, no blank line between
+Notes:             * The service will error out if the provided date values are not in range, are invalid, or specify an invalid period.  
+                   * If the operation has the ``irr`` field set to ``true`` but there is no ``op-irrigation-allocation`` event for the same year, the service will fail with an error.
+
 Field list        :field name: field body
 Option list       -o  at least 2 spaces between option & description
 ================  ============================================================
